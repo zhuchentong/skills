@@ -1,0 +1,52 @@
+{
+  "skill_name": "request",
+  "evals": [
+    {
+      "id": 1,
+      "name": "pagination-query",
+      "prompt": "帮我写一个获取员工列表的函数，需要支持分页和按姓名搜索，使用项目的网络请求库",
+      "expected_output": "使用 useRequest 获取 EmployeeService，使用 PageService 处理分页，返回 Promise 类型自动推断",
+      "assertions": [
+        "使用 useRequest 从 virtual:request 导入",
+        "使用 PageService 处理分页",
+        "正确获取 DsoService.EmployeeService",
+        "返回类型自动推断，不显式声明"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "file-upload",
+      "prompt": "如何上传文件到 COS？写一个上传图片的函数",
+      "expected_output": "使用 COSService.createUploadUrl 获取上传 URL，然后用 XHR 或 fetch 上传文件",
+      "assertions": [
+        "使用 useRequest 获取 FileService.COSService",
+        "调用 createUploadUrl 获取上传 URL",
+        "使用 XHR 或 fetch PUT 方式上传文件",
+        "返回包含 key 和 url 的对象"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "loading-state",
+      "prompt": "写一个带加载状态的登录请求函数",
+      "expected_output": "使用 LoadingService 插件显示加载状态，正确调用 AuthService 登录方法",
+      "assertions": [
+        "使用 useRequest 获取 DsoService.AuthService",
+        "使用 LoadingService 并配置 showLoading: true",
+        "正确传入插件数组参数",
+        "处理可能的错误情况"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "service-not-found",
+      "prompt": "我需要调用订单服务 OrderService，但找不到这个服务",
+      "expected_output": "提示用户运行 pnpm update:request 更新请求文件",
+      "assertions": [
+        "提到 pnpm update:request 命令",
+        "说明 request.config.ts 配置文件",
+        "解释服务是从后端 OpenAPI 自动生成的"
+      ]
+    }
+  ]
+}
